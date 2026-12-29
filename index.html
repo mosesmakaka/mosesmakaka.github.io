@@ -1,157 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Moses Makaka | Portfolio</title>
-  <meta name="description" content="The personal portfolio of Moses Makaka – software engineer and designer." />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="description" content="Moses Makaka — digital problem solver building thoughtful software, data tools and practical technology.">
+  <meta property="og:title" content="Moses Makaka — Digital problem solver">
+  <meta property="og:description" content="I turn complex problems into useful digital experiences.">
+  <meta property="og:type" content="website">
+  <title>Moses Makaka — Digital problem solver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav id="navbar">
-    <div class="container nav-container">
-      <div class="brand">Moses&nbsp;Makaka</div>
-      <div class="menu">
-        <a href="#home" class="active">Home</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="Moses Makaka home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
         <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#work">Selected work</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
       </div>
-      <!-- Theme toggle button for switching between light and dark mode -->
-      <button id="theme-toggle" aria-label="Toggle dark mode" class="theme-toggle">
-        <!-- The icon will be updated via JavaScript based on the current theme -->
-        🌙
-      </button>
-      <div class="mobile-toggle" id="mobile-toggle">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="overlay"></div>
-    <div class="hero-content">
-      <h1>Hey, I'm <span style="color:#0071e3;">Moses&nbsp;Makaka</span></h1>
-      <p>A dedicated software engineer crafting digital solutions</p>
-      <a href="#projects" class="btn btn-primary">Explore my work</a>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="about">
-    <div class="container about-container">
-      <div class="about-image">
-        <img src="images/profile.png" alt="Profile illustration of Moses Makaka" />
-      </div>
-      <div class="about-text">
-        <h2>About Me</h2>
-        <p>
-          I'm Moses Makaka, a passionate software engineer based in Nairobi, Kenya.
-          I specialize in designing and developing modern, high‑performing applications
-          with a focus on user experience and accessibility. My work spans across
-          web, mobile, and IoT solutions.
-        </p>
-        <div class="about-details">
-          <p><strong>Name:</strong> Moses Makaka</p>
-          <p><strong>Date of birth:</strong> 09 August&nbsp;2001</p>
-          <p><strong>Address:</strong> Nairobi, Kenya</p>
-          <p><strong>Email:</strong> <a href="mailto:moseskax@gmail.com">moseskax@gmail.com</a></p>
-          <p><strong>Phone:</strong> +254&nbsp;111&nbsp;351&nbsp;675</p>
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> INDEPENDENTLY CURIOUS · BASED IN GERMANY</div>
+        <h1 id="hero-title">I make technology<br><span class="muted-line">make sense.</span></h1>
+        <p class="hero-intro">I’m Moses — a digital problem solver working across software, data and practical technology. I like turning complicated things into tools people can actually use.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="mailto:moseskax@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hero-art" aria-label="Abstract visualisation of connected systems">
+        <div class="art-label art-label-top">SYSTEMS / IDEAS / EXECUTION</div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="orbit-core"><span class="core-cross">✳</span><span class="core-caption">THINK<br>BUILD<br>REFINE</span></div>
+        <span class="orbit-node node-a"></span><span class="orbit-node node-b"></span><span class="orbit-node node-c"></span>
+        <div class="art-coordinate">51°47' N&nbsp; / &nbsp;06°08' E</div>
+        <div class="art-index">FIG. 01 — A WORK IN PROGRESS</div>
+      </div>
+      <div class="hero-foot">
+        <span>SOFTWARE · DATA · SYSTEMS</span>
+        <a href="#about">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+        <span class="hero-foot-right">PORTFOLIO / 2026</span>
+      </div>
+    </section>
 
-  <!-- Services Section -->
-  <section id="services" class="services">
-    <div class="container">
-      <h2 class="section-title">Services</h2>
-      <p class="section-subtitle">What I can do for you</p>
-      <div class="services-grid">
-        <div class="service-card glass tint-blue fade-up">
-          <img src="images/icon_code.png" alt="Software development icon" />
-          <h3>Software Development</h3>
-          <p>Building robust applications tailored to your needs, from web to mobile.</p>
-        </div>
-        <div class="service-card glass tint-green fade-up">
-          <img src="images/icon_design.png" alt="UI/UX design icon" />
-          <h3>UI/UX Design</h3>
-          <p>Designing intuitive user interfaces and experiences that delight users.</p>
-        </div>
-        <div class="service-card glass tint-blue fade-up">
-          <img src="images/icon_innovation.png" alt="Innovation & consulting icon" />
-          <h3>Innovation & Consulting</h3>
-          <p>Providing innovative solutions and technical consulting to bring your ideas to life.</p>
+    <section class="intro-section section shell" id="about">
+      <div class="section-kicker"><span>01</span> / A LITTLE CONTEXT</div>
+      <div class="intro-grid">
+        <h2>Curiosity is useful.<br><span class="serif-accent">Making it useful</span><br>is the work.</h2>
+        <div class="intro-body">
+          <p class="lead">My interests sit at the intersection of technology and real-world problem solving.</p>
+          <p>I’ve worked in technical support and software support, and I’m developing a stronger foundation in building digital products. That mix keeps me close to both sides of the problem: how systems work, and how people experience them.</p>
+          <p>I’m currently studying International Business Management in Germany while continuing to build, experiment and learn.</p>
+          <a class="text-link" href="https://github.com/mosesmakaka" target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="capability-strip">
+        <div><span class="micro-label">01 / BUILD</span><strong>Software & digital products</strong><p>From a rough idea to a working, evolving tool.</p></div>
+        <div><span class="micro-label">02 / UNDERSTAND</span><strong>Data & decision tools</strong><p>Making information clearer and more actionable.</p></div>
+        <div><span class="micro-label">03 / SUPPORT</span><strong>Technology & systems</strong><p>Diagnosing issues and making technology work better.</p></div>
+      </div>
+    </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="projects">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <p class="section-subtitle">A few things I'm currently working on</p>
-      <div class="projects-grid">
-        <div class="project-card glass fade-up">
-          <img src="images/project1.png" alt="Energy Management Systems project image" />
-          <div class="project-content">
-            <h3>Energy Management Systems</h3>
-            <p>Developing energy management solutions to optimize resource usage and reduce costs.</p>
+    <section class="work-section section" id="work">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="section-kicker"><span>02</span> / SELECTED WORK</div><h2>Ideas, made tangible.</h2></div>
+          <p class="section-note">A selection of things I’m building and exploring. Some are evolving — that’s part of the process.</p>
+        </div>
+        <article class="feature-project">
+          <a class="project-visual" href="https://nse-portfolio-dashboard.moseskax.workers.dev" target="_blank" rel="noreferrer" aria-label="Open TradingDashboard">
+            <div class="dashboard-window">
+              <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>MARKET OVERVIEW / LIVE CONCEPT</span><span class="window-live"><i></i> INTERFACE STUDY</span></div>
+              <div class="mock-dashboard">
+                <div class="mock-sidebar"><b>TD<span>•</span></b><i></i><i></i><i></i><i></i></div>
+                <div class="mock-main">
+                  <div class="mock-heading"><span>Portfolio overview</span><small>MARKET INTELLIGENCE</small></div>
+                  <div class="mock-metrics"><div><small>PORTFOLIO VALUE</small><b>01<span> / </span>01</b><em>One view. Better context.</em></div><div><small>MARKET SIGNAL</small><b class="signal">↗</b><em>Patterns, not predictions.</em></div></div>
+                  <div class="chart-panel"><div class="chart-label">PERFORMANCE / CONCEPT</div><svg viewBox="0 0 620 180" role="img" aria-label="Abstract rising data line"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c5f467" stop-opacity=".28"/><stop offset="1" stop-color="#c5f467" stop-opacity="0"/></linearGradient></defs><path d="M0 145 C35 136 42 150 78 125 S130 140 166 105 S220 120 258 90 S315 112 352 72 S410 92 448 55 S505 78 540 34 S590 47 620 12 L620 180 L0 180Z" fill="url(#chartFill)"/><path d="M0 145 C35 136 42 150 78 125 S130 140 166 105 S220 120 258 90 S315 112 352 72 S410 92 448 55 S505 78 540 34 S590 47 620 12" fill="none" stroke="#c5f467" stroke-width="3"/></svg></div>
+                </div>
+              </div>
+            </div>
+            <span class="visual-corner">OPEN PROJECT ↗</span>
+          </a>
+          <div class="project-details">
+            <div class="project-meta"><span>01 — IN DEVELOPMENT</span><span>DATA / FINANCE / PRODUCT</span></div>
+            <h3>TradingDashboard</h3>
+            <p>A market and portfolio intelligence platform exploring how price movement, historical context and clear visual signals can help people make more informed decisions.</p>
+            <div class="tag-list"><span>Data visualisation</span><span>Decision support</span><span>Web application</span></div>
+            <a class="text-link" href="https://nse-portfolio-dashboard.moseskax.workers.dev" target="_blank" rel="noreferrer">Explore the live project <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div class="project-card glass fade-up">
-          <img src="images/project2.png" alt="Data visualization tools project image" />
-          <div class="project-content">
-            <h3>Data Visualization Tools</h3>
-            <p>Creating interactive visualizations that transform data into actionable insights.</p>
-          </div>
-        </div>
-        <div class="project-card glass fade-up">
-          <img src="images/project3.png" alt="Digital apps project image" />
-          <div class="project-content">
-            <h3>Digital Support & Apps</h3>
-            <p>Delivering affordable professional apps and digital solutions to empower businesses.</p>
-          </div>
+        </article>
+        <div class="more-work">
+          <div><span class="micro-label">ALWAYS EXPERIMENTING</span><h3>The next useful thing<br>starts with a question.</h3></div>
+          <p>I share code, experiments and selected technical work on GitHub. Not everything is polished or finished — but the thinking and iteration are part of the work.</p>
+          <a class="button button-outline" href="https://github.com/mosesmakaka" target="_blank" rel="noreferrer">Browse GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <div class="container">
-      <h2 class="section-title">Get in Touch</h2>
-      <p class="section-subtitle">Have a project in mind or just want to say hi?</p>
-      <div class="contact-content">
-        <div class="contact-info glass tint-green fade-up">
-          <p><strong>Email:</strong> <a href="mailto:moseskax@gmail.com">moseskax@gmail.com</a></p>
-          <p><strong>Phone:</strong> +254&nbsp;111&nbsp;351&nbsp;675</p>
-          <p><strong>Location:</strong> Nairobi, Kenya</p>
+    <section class="approach-section section shell" id="approach">
+      <div class="section-kicker"><span>03</span> / HOW I THINK</div>
+      <div class="approach-grid">
+        <h2>Less noise.<br><span class="serif-accent">More intention.</span></h2>
+        <div class="approach-list">
+          <div><span>01</span><div><h3>Understand the real problem</h3><p>Start with the person, the context and the job that needs doing — not the technology looking for a use.</p></div></div>
+          <div><span>02</span><div><h3>Build with purpose</h3><p>Choose the simplest approach that can do the job well, and leave room for it to grow.</p></div></div>
+          <div><span>03</span><div><h3>Keep improving</h3><p>Test assumptions, pay attention to details and treat feedback as part of the design process.</p></div></div>
         </div>
-        <form class="contact-form glass tint-blue fade-up" action="forms/contact.php" method="post">
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Your Email" required />
-          <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-          <button type="submit" class="btn btn-primary">Send Message</button>
-        </form>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-container">
-      <p>© 2025 Moses Makaka. All Rights Reserved.</p>
-    </div>
-  </footer>
+    <section class="contact-section section" id="contact">
+      <div class="shell contact-inner">
+        <div class="section-kicker"><span>04</span> / START A CONVERSATION</div>
+        <h2>Have something<br><span class="serif-accent">worth figuring out?</span></h2>
+        <div class="contact-bottom"><p>For collaborations, opportunities, technical conversations or a good question — my inbox is open.</p><a class="contact-email" href="mailto:moseskax@gmail.com">moseskax@gmail.com <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
 
+  <footer class="site-footer shell"><a class="wordmark" href="#top"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a><span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span><a href="#top">BACK TO TOP ↑</a></footer>
   <script src="js/script.js"></script>
 </body>
 </html>
