@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Moses Makaka">
+  <rect width="64" height="64" fill="#090b0d"/>
+  <rect x="6.5" y="6.5" width="51" height="51" fill="none" stroke="#c5f467" stroke-width="3"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-2" fill="#c5f467">M.</text>
+</svg>

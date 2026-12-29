@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>Rebuilding this site as a system, not a template</title>
+  <meta name="description" content="The previous version was a borrowed theme with my name on it. This one is a small system with rules, tokens and an honest status label on every project.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/journal/building-this-site.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="Rebuilding this site as a system, not a template">
+  <meta property="og:description" content="The previous version was a borrowed theme with my name on it. This one is a small system with rules, tokens and an honest status label on every project.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/journal/building-this-site.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moses Makaka — I make technology make sense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rebuilding this site as a system, not a template">
+  <meta name="twitter:description" content="The previous version was a borrowed theme with my name on it. This one is a small system with rules, tokens and an honest status label on every project.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/">Work</a>
+        <a href="/lab/">Lab</a>
+        <a href="/journal/" aria-current="page">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">    <article>
+      <section class="article-head shell">
+        <a class="crumb" href="/journal/">← ALL NOTES</a>
+        <div class="section-kicker"><span>NOTE</span> / ENGINEERING</div>
+        <h1>Rebuilding this site as a system, not a template</h1>
+        <p class="page-intro">The previous version was a borrowed theme with my name on it. This one is a small system with rules, tokens and an honest status label on every project.</p>
+        <div class="article-meta"><em>ENGINEERING</em><span>19 DEC 2026</span><span>3 MIN READ</span><span>MOSES MAKAKA</span></div>
+      </section>
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#wrong">01 — WHAT WAS WRONG</a><a href="#tokens">02 — TOKENS</a><a href="#motion">03 — MOTION</a><a href="#static">04 — STATIC BY DESIGN</a><a href="#next">05 — STILL MISSING</a>
+        </nav>
+        <div class="prose">
+          <section id="wrong">
+            <h2>What was wrong with the old version.</h2>
+            <p class="prose-lead">The previous site was a borrowed theme. It had a stock hero image, four template pages and a colour palette someone else chose. It loaded more than thirty megabytes of unused images to say a paragraph’s worth of things.</p>
+            <p>None of that is a design problem in the abstract — it is a credibility problem. A portfolio is the first piece of evidence someone has about how you work. Handing them a template says something specific.</p>
+          </section>
+          <section id="tokens">
+            <h2>Tokens before components.</h2>
+            <p>The rebuild started with a small set of decisions: near-black surfaces, one accent, two typefaces, a hairline rule, a mono label size for metadata. Every later choice — cards, case-study headers, the lab — is built from those tokens rather than redesigned per page.</p>
+            <p>That is what stops a site from looking like four people made it. It also makes contrast and spacing auditable: change one value and the whole system moves together.</p>
+          </section>
+          <section id="motion">
+            <h2>Motion with a reason.</h2>
+            <p>Things fade up because they entered the viewport. The orbital hero turns slowly because it is a system in motion, not a decoration. Nothing loops for attention, and all of it stops for <code>prefers-reduced-motion</code>.</p>
+            <p>The test I use: if the animation were removed, would anything be less clear? If the answer is no, it is decoration — and decoration has to earn its cost.</p>
+          </section>
+          <section id="static">
+            <h2>Static, by design.</h2>
+            <p>The site is plain HTML, one stylesheet and two small scripts. No framework, no build step, no package lock to keep alive for a portfolio that changes a few times a year. Content is text, so it works with JavaScript disabled and reads well in a screen reader.</p>
+            <p>Deployment is GitHub Pages. That also means the failure mode is boring and fixable: if a page breaks, the file is wrong, not the pipeline.</p>
+          </section>
+          <section id="next">
+            <h2>What is still missing.</h2>
+            <p>Real project screenshots for the private dashboard, a proper article about accessibility testing, and eventually a lab demonstration built on genuine public data rather than a seeded simulation. Until then, everything is labelled with what it actually is.</p>
+          </section>
+        </div>
+      </section>
+      <div class="shell case-foot">
+        <div class="case-next">
+          <p>Back to the journal.</p>
+          <a class="button button-outline" href="/journal/">All notes <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>

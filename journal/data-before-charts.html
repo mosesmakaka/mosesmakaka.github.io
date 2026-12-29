@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>The dashboard started with the data model, not the charts</title>
+  <meta name="description" content="Before a single line was drawn, the useful work on TradingDashboard was deciding what a record has to contain.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/journal/data-before-charts.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="The dashboard started with the data model, not the charts">
+  <meta property="og:description" content="Before a single line was drawn, the useful work on TradingDashboard was deciding what a record has to contain.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/journal/data-before-charts.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moses Makaka — I make technology make sense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The dashboard started with the data model, not the charts">
+  <meta name="twitter:description" content="Before a single line was drawn, the useful work on TradingDashboard was deciding what a record has to contain.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/">Work</a>
+        <a href="/lab/">Lab</a>
+        <a href="/journal/" aria-current="page">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">    <article>
+      <section class="article-head shell">
+        <a class="crumb" href="/journal/">← ALL NOTES</a>
+        <div class="section-kicker"><span>NOTE</span> / PRODUCT</div>
+        <h1>The dashboard started with the data model, not the charts</h1>
+        <p class="page-intro">Before a single line was drawn, the useful work was deciding what a record has to contain — and what the interface is allowed to hide.</p>
+        <div class="article-meta"><em>PRODUCT</em><span>02 DEC 2026</span><span>4 MIN READ</span><span>MOSES MAKAKA</span></div>
+      </section>
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#source">01 — SOURCE</a><a href="#compression">02 — COMPRESSION</a><a href="#schema">03 — SCHEMA</a><a href="#advice">04 — ADVICE</a>
+        </nav>
+        <div class="prose">
+          <section id="source">
+            <h2>A number without a source is an opinion.</h2>
+            <p class="prose-lead">Screenshots of finance dashboards all look the same: a line, a percentage, a green arrow. They rarely answer the question a reader actually has, which is “how do you know?”</p>
+            <p>So the first thing I worked on was not a chart. It was the record: the value, where it came from, when it was observed, how it was transformed, and how much confidence the system should place in it. Everything visible on a screen can be traced back through that record.</p>
+          </section>
+          <section id="compression">
+            <h2>A chart is a compression, and compression loses things.</h2>
+            <p>Any visual summary throws away context: the sample size, the revision, the missing day, the fact that two sources disagree. Usually that is fine. The problem starts when the interface presents the compressed version as if it were the whole truth.</p>
+            <p>Deciding what a chart is allowed to hide — and what it must admit — is a design decision with a data model behind it.</p>
+          </section>
+          <section id="schema">
+            <h2>Honesty is a schema decision.</h2>
+            <p>If history is overwritten in storage, no interface can recover it. If a derived indicator is stored without its inputs, nobody can audit it later. Those constraints are decided long before a designer opens a canvas, and they are the difference between a product that can explain itself and one that cannot.</p>
+            <p>That is why the dashboard case study talks about provenance rather than features. The features are downstream of it.</p>
+          </section>
+          <section id="advice">
+            <h2>What I would tell anyone starting.</h2>
+            <p>Write down the questions the product must answer before drawing anything. Model the data so every answer is reconstructable. Then design the smallest interface that answers them, and label every uncertainty honestly.</p>
+            <p><a href="/work/trading-dashboard.html">The TradingDashboard case study ↗</a></p>
+          </section>
+        </div>
+      </section>
+      <div class="shell case-foot">
+        <div class="case-next">
+          <p>Next note: rebuilding this site as a system.</p>
+          <a class="button button-outline" href="/journal/building-this-site.html">Next note <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>

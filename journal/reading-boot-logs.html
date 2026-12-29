@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>What a Hackintosh taught me about reading a system</title>
+  <meta name="description" content="Booting a laptop into an operating system it was never meant to run is mostly a lesson in evidence — and in knowing which layer owns the failure.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/journal/reading-boot-logs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="What a Hackintosh taught me about reading a system">
+  <meta property="og:description" content="Booting a laptop into an operating system it was never meant to run is mostly a lesson in evidence — and in knowing which layer owns the failure.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/journal/reading-boot-logs.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moses Makaka — I make technology make sense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What a Hackintosh taught me about reading a system">
+  <meta name="twitter:description" content="Booting a laptop into an operating system it was never meant to run is mostly a lesson in evidence — and in knowing which layer owns the failure.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/">Work</a>
+        <a href="/lab/">Lab</a>
+        <a href="/journal/" aria-current="page">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">    <article>
+      <section class="article-head shell">
+        <a class="crumb" href="/journal/">← ALL NOTES</a>
+        <div class="section-kicker"><span>NOTE</span> / SYSTEMS</div>
+        <h1>What a Hackintosh taught me about reading a system</h1>
+        <p class="page-intro">Booting a laptop into an operating system it was never meant to run is mostly a lesson in evidence — and in knowing which layer owns the failure.</p>
+        <div class="article-meta"><em>SYSTEMS</em><span>14 NOV 2026</span><span>5 MIN READ</span><span>MOSES MAKAKA</span></div>
+      </section>
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#log">01 — THE LOG</a><a href="#layers">02 — LAYERS</a><a href="#variable">03 — ONE VARIABLE</a><a href="#habit">04 — THE HABIT</a>
+        </nav>
+        <div class="prose">
+          <section id="log">
+            <h2>The log is the argument.</h2>
+            <p class="prose-lead">When a machine refuses to boot, the temptation is to reach for a theory. “It must be the graphics.” “It is probably the power management.” Theories feel like progress because they are specific.</p>
+            <p>Verbose boot output is better than a theory. It is not noise, and it is not decoration: each stall is a sentence describing something the kernel expected and did not find. Once you start reading it as a sequence of specific unmet expectations, debugging stops being guesswork.</p>
+            <p>The habit that transferred to everything else: reproduce the failure, read what the system says about it, then act. Evidence first, explanation second.</p>
+          </section>
+          <section id="layers">
+            <h2>Every layer tells a slightly different story.</h2>
+            <p>Firmware, bootloader, kernel, drivers and userland applications each describe the same machine in their own vocabulary. A symptom that looks like a hardware fault is often a bootloader describing hardware incorrectly. A missing feature that looks like a driver bug is often firmware refusing something upstream.</p>
+            <p>Most wasted debugging time is spent confidently fixing the wrong layer. Asking “which layer owns this failure?” is a cheaper question than “what is broken?”</p>
+            <blockquote>A system rarely fails silently. It fails in a language nobody bothered to learn.</blockquote>
+          </section>
+          <section id="variable">
+            <h2>Change one thing at a time.</h2>
+            <p>With five problems visible at once, the instinct is to apply five fixes and reboot. If it works, you have learned nothing about which change mattered; if it fails, you have five suspects and no evidence.</p>
+            <p>One change per attempt is slow for the first hour and much faster by the third. It also produces something more valuable than a working machine: a record of what was actually necessary.</p>
+          </section>
+          <section id="habit">
+            <h2>The habit that stayed.</h2>
+            <p>I do not build operating systems for a living, and that project is archived. But three things from it show up in every application I touch: read the log before forming a theory, know which layer owns the failure, and write down the state that worked.</p>
+            <p>That last one is underrated. A configuration that only exists in one person’s memory is one reboot away from disappearing.</p>
+            <p><a href="/work/hackintosh.html">The full case study ↗</a></p>
+          </section>
+        </div>
+      </section>
+      <div class="shell case-foot">
+        <div class="case-next">
+          <p>Next note: why the dashboard started with its data model.</p>
+          <a class="button button-outline" href="/journal/data-before-charts.html">Next note <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>

@@ -7,12 +7,11 @@
 
   if (year) year.textContent = new Date().getFullYear();
 
-  // Respect an explicit visitor choice; otherwise follow the system preference.
+  // Dark is the designed default; a visitor's explicit choice overrides it.
   const storedTheme = (() => {
     try { return localStorage.getItem('portfolio-theme'); } catch (_) { return null; }
   })();
-  const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  const initialTheme = storedTheme || (systemPrefersLight ? 'light' : 'dark');
+  const initialTheme = storedTheme || 'dark';
 
   function setTheme(theme) {
     root.classList.toggle('light', theme === 'light');
@@ -53,7 +52,7 @@
 
   // Reveal sections as they enter the viewport; content remains visible without JS.
   const revealTargets = document.querySelectorAll(
-    '.hero-copy, .hero-art, .section-kicker, .intro-grid, .capability-strip, .feature-project, .more-work, .approach-grid, .contact-inner'
+    '.hero-copy, .hero-art, .section-kicker, .intro-grid, .capability-strip, .feature-project, .project-grid, .case-head, .spec-list, .case-figure, .case-body, .approach-grid, .contact-inner'
   );
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -68,4 +67,6 @@
   } else {
     revealTargets.forEach(target => target.classList.add('is-visible'));
   }
+  // Failsafe: never leave content hidden if the observer misses an element.
+  window.setTimeout(() => revealTargets.forEach(t => t.classList.add('is-visible')), 6000);
 })();

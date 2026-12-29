@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>Laboratory — Moses Makaka</title>
+  <meta name="description" content="Interactive demonstrations: a signal explorer on simulated data, the OpenCore boot chain explained stage by stage, and a reference model of service boundaries.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="Laboratory — Moses Makaka">
+  <meta property="og:description" content="Interactive demonstrations: a signal explorer on simulated data, the OpenCore boot chain explained stage by stage, and a reference model of service boundaries.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/lab/">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moses Makaka — I make technology make sense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laboratory — Moses Makaka">
+  <meta name="twitter:description" content="Interactive demonstrations: a signal explorer on simulated data, the OpenCore boot chain explained stage by stage, and a reference model of service boundaries.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/">Work</a>
+        <a href="/lab/" aria-current="page">Lab</a>
+        <a href="/journal/">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">    <section class="page-hero shell" aria-labelledby="lab-title">
+      <a class="crumb" href="/">← HOME</a>
+      <div class="section-kicker"><span>01</span> / LABORATORY</div>
+      <h1 id="lab-title">Test it,<br><span class="serif-accent">then claim it.</span></h1>
+      <p class="page-intro">Three small demonstrations. Everything runs in your browser, each one is labelled with what it is and what it is not, and nothing here pretends to be wired into a live system.</p>
+      <div class="page-hero-meta">
+        <span class="status status-live">RUNS LOCALLY</span>
+        <span class="status">NO TRACKING</span>
+        <span>KEYBOARD ACCESSIBLE</span>
+      </div>
+    </section>
+
+    <section class="section shell">
+      <div class="demo">
+        <div class="demo-head">
+          <span class="demo-title"><b>01</b> SIGNAL EXPLORER</span>
+          <span class="demo-label">SIMULATED DATA · NOTHING CONNECTED</span>
+        </div>
+        <div class="demo-body">
+          <p class="demo-note">A small charting component I use to test how a series behaves when you change the window. The line is generated in your browser from a seeded random walk: it is stable on reload, it is not a real instrument, and it should never be read as market data.</p>
+          <div class="controls" role="group" aria-label="Chart range">
+            <button class="control" type="button" data-range="1M" aria-pressed="false">1M</button>
+            <button class="control" type="button" data-range="3M" aria-pressed="false">3M</button>
+            <button class="control" type="button" data-range="6M" aria-pressed="true">6M</button>
+            <button class="control" type="button" data-range="1Y" aria-pressed="false">1Y</button>
+          </div>
+          <div class="chart-wrap">
+            <div data-chart data-seed="7" data-range="6M"></div>
+            <div class="chart-readout" data-readout aria-live="polite"><span>HOVER OR USE ARROW KEYS TO INSPECT</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo-head">
+          <span class="demo-title"><b>02</b> BOOT CHAIN</span>
+          <span class="demo-label">FROM THE LENOVO BUILD · EXPLANATION</span>
+        </div>
+        <div class="demo-body">
+          <p class="demo-note">A non-Apple machine reaches macOS through five stages. Selecting a stage explains what that layer is responsible for, and what fails when it is wrong. This is a description of the OpenCore build, not a live boot.</p>
+          <div class="steps" data-stepper="boot-detail" role="group" aria-label="Boot stages">
+            <button class="step" type="button" data-step aria-current="true" data-title="01 — Firmware" data-body="If this layer is wrong the machine never reaches the bootloader. What to check: is the entry visible in the firmware boot menu, is Secure Boot disabled, and does the firmware version match the one the configuration was built against?">
+              <span class="step-idx">01</span>
+              <span><strong>Firmware</strong><span>UEFI initialises the platform and chooses what runs next.</span></span>
+            </button>
+            <button class="step" type="button" data-step data-title="02 — OpenCore" data-body="If this layer is wrong the machine stops before macOS starts. What to check: the configuration validated against the OpenCore schema, kexts in dependency order, and ACPI patches written for the firmware tables this machine actually reports.">
+              <span class="step-idx">02</span>
+              <span><strong>OpenCore</strong><span>ACPI patches, drivers and platform identity are presented.</span></span>
+            </button>
+            <button class="step" type="button" data-step data-title="03 — Kernel" data-body="If this layer is wrong you get a prohibitive sign or a stall mid-boot. What to check: the last line before the stall names the device that failed — read the lines above it, not that line in isolation.">
+              <span class="step-idx">03</span>
+              <span><strong>Kernel</strong><span>Device tree, driver attachment, and what verbose mode really says.</span></span>
+            </button>
+            <button class="step" type="button" data-step data-title="04 — Userland" data-body="If this layer is wrong the system runs but something stays silent. What to check: whether the device is present on the bus, whether the driver is attached, and whether the kext loaded at all.">
+              <span class="step-idx">04</span>
+              <span><strong>Userland</strong><span>Audio, Wi-Fi, touchpad, camera and sleep behaviour.</span></span>
+            </button>
+            <button class="step" type="button" data-step data-title="05 — Graphics" data-body="If this layer is wrong the machine still works, just slowly. What to check: whether a supported driver exists for this integrated GPU. For Iris Xe there is none, and no configuration changes that.">
+              <span class="step-idx">05</span>
+              <span><strong>Graphics</strong><span>Why the display works and the GPU does not.</span></span>
+            </button>
+          </div>
+          <div class="map-detail" id="boot-detail" aria-live="polite">
+            <h3>01 — Firmware</h3>
+            <p>If this layer is wrong the machine never reaches the bootloader. What to check: is the entry visible in the firmware boot menu, is Secure Boot disabled, and does the firmware version match the one the configuration was built against?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo-head">
+          <span class="demo-title"><b>03</b> SERVICE MAP</span>
+          <span class="demo-label">REFERENCE MODEL · PUBLIC LEVEL ONLY</span>
+        </div>
+        <div class="demo-body">
+          <p class="demo-note">How I separate responsibilities in a data-heavy system. This is a reference model of the boundaries, not a diagram of a production deployment — the actual internals of the private application stay private.</p>
+          <div class="map" data-map="map-detail-2" role="group" aria-label="Service boundaries">
+            <button class="map-node" type="button" data-node aria-pressed="true" data-title="Client" data-body="The interface someone actually uses. It should be able to explain every number it displays, which means it needs provenance to arrive with the data rather than being reconstructed in the browser.">
+              <b>01 / CLIENT</b><span>Interface and interaction</span>
+            </button>
+            <button class="map-node" type="button" data-node aria-pressed="false" data-title="API boundary" data-body="One authenticated edge between the interface and everything behind it. Keeping it narrow makes it possible to change the inside without breaking the outside — and to say clearly what is public.">
+              <b>02 / EDGE</b><span>Authenticated HTTP boundary</span>
+            </button>
+            <button class="map-node" type="button" data-node aria-pressed="false" data-title="Collection" data-body="Scheduled retrieval of permitted sources. Each record keeps its origin and observation time, because a number without a source is an opinion.">
+              <b>03 / COLLECT</b><span>Sources, schedules, origin</span>
+            </button>
+            <button class="map-node" type="button" data-node aria-pressed="false" data-title="Normalisation" data-body="Different inputs become comparable records. This is unglamorous work that decides whether the system can be audited later, and it is where most data products quietly succeed or fail.">
+              <b>04 / NORMALISE</b><span>Comparable, auditable records</span>
+            </button>
+            <button class="map-node" type="button" data-node aria-pressed="false" data-title="Analysis" data-body="Indicators, classification and coordination of specialist work. Results always carry their inputs, so a derived claim can be traced back rather than taken on trust.">
+              <b>05 / ANALYSE</b><span>Indicators and synthesis</span>
+            </button>
+            <button class="map-node" type="button" data-node aria-pressed="false" data-title="Storage" data-body="A durable record of what was known and when. Storage design is where the honesty of a product is decided: if history is overwritten, the interface can only ever guess.">
+              <b>06 / STORE</b><span>History and revisions</span>
+            </button>
+          </div>
+          <div class="map-detail" id="map-detail-2" aria-live="polite">
+            <h3>Client</h3>
+            <p>The interface someone actually uses. It should be able to explain every number it displays, which means it needs provenance to arrive with the data rather than being reconstructed in the browser.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div><span class="micro-label">WHY THIS EXISTS</span><h2>Demonstrations,<br>not decorations.</h2></div>
+        <p>If a component belongs on this site, it has to do something real: explain a system, respond to input, or prove a behaviour. Anything that only looks technical gets cut.</p>
+        <a class="button button-outline" href="/work/">See the work <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+  <script src="/js/lab.js"></script>
+</body>
+</html>

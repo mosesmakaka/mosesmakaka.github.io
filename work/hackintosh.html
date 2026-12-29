@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>macOS on a Lenovo IdeaPad 3 — case study</title>
+  <meta name="description" content="How an OpenCore EFI brought macOS Sonoma to an 11th-generation Lenovo IdeaPad 3, what worked, and the one component that never did.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/work/hackintosh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="macOS on a Lenovo IdeaPad 3 — case study">
+  <meta property="og:description" content="How an OpenCore EFI brought macOS Sonoma to an 11th-generation Lenovo IdeaPad 3, what worked, and the one component that never did.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/work/hackintosh.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moses Makaka — I make technology make sense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="macOS on a Lenovo IdeaPad 3 — case study">
+  <meta name="twitter:description" content="How an OpenCore EFI brought macOS Sonoma to an 11th-generation Lenovo IdeaPad 3, what worked, and the one component that never did.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/" aria-current="page">Work</a>
+        <a href="/lab/">Lab</a>
+        <a href="/journal/">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">    <article>
+      <section class="case-hero shell" aria-labelledby="cs-title">
+        <a class="crumb" href="/work/">← ALL WORK</a>
+        <div class="case-head">
+          <div>
+            <div class="section-kicker"><span>03</span> / CASE STUDY · ARCHIVED BUILD</div>
+            <h1 id="cs-title">macOS on a<br><span class="serif-accent">Lenovo IdeaPad.</span></h1>
+          </div>
+          <p class="case-lead">Apple sells macOS with Apple hardware. This was an attempt to separate the two on a laptop that was never invited — and to find out how much of “it just works” is the operating system and how much is the machine underneath it.</p>
+        </div>
+        <dl class="spec-list">
+          <div><dt>MACHINE</dt><dd>Lenovo IdeaPad 3<span>11th-gen Intel platform</span></dd></div>
+          <div><dt>CPU</dt><dd>Core i5-1135G7<span>Iris Xe graphics</span></dd></div>
+          <div><dt>BOOTLOADER</dt><dd>OpenCore<span>UEFI, ACPI, kexts</span></dd></div>
+          <div><dt>RESULT</dt><dd>macOS Sonoma 14.0<span>September 2023</span></dd></div>
+        </dl>
+      </section>
+
+      <figure class="case-figure shell">
+        <img src="/images/work/lenovo-about.webp" alt="About This Mac window on the IdeaPad showing macOS Sonoma 14.0, a spoofed MacBook Pro identity, 12 GB of memory and Intel Iris Xe graphics" width="1600" height="900" fetchpriority="high" decoding="async">
+        <figcaption><span>FIG. 01 — ABOUT THIS MAC, SONOMA 14.0</span><span>SCREENSHOT: SEPTEMBER 2023</span></figcaption>
+      </figure>
+
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#challenge">01 — THE CHALLENGE</a>
+          <a href="#work">02 — WHAT IT TOOK</a>
+          <a href="#limit">03 — THE LIMIT</a>
+          <a href="#lesson">04 — WHAT I KEPT</a>
+        </nav>
+        <div class="prose">
+          <section id="challenge">
+            <h2>An operating system is a set of assumptions.</h2>
+            <p class="prose-lead">macOS assumes a specific firmware contract, a known set of chips and a platform identity it recognises. Everything a Hackintosh does is negotiate with those assumptions — or quietly satisfy them.</p>
+            <p>On Windows the hardware simply announces itself and drivers are installed. On macOS the bootloader has to describe the machine in a language the kernel expects: a supported platform identity, a coherent ACPI description, and the right drivers loaded in the right order before the system starts looking for anything else.</p>
+          </section>
+          <section id="work">
+            <h2>What it took.</h2>
+            <p>The build relied on OpenCore as the bootloader, with an EFI folder assembled for this specific machine and published in the repository. The work was mostly preparation and evidence rather than luck:</p>
+            <ul>
+              <li><b>01</b><span><strong>Describe the hardware.</strong> ACPI tables and a platform profile accurate enough for the kernel to trust the machine it is running on.</span></li>
+              <li><b>02</b><span><strong>Choose drivers deliberately.</strong> Intel Wi-Fi and Bluetooth, the Synaptics touchpad, the Realtek camera and audio on ALC layout 20 each needed their own kext — and some needed none.</span></li>
+              <li><b>03</b><span><strong>Boot in verbose mode.</strong> The screen of scrolling text is not noise. Each stop is a precise statement about what the system expected and did not find.</span></li>
+              <li><b>04</b><span><strong>Change one thing at a time.</strong> The temptation is to fix five problems per reboot. That destroys your ability to know which fix worked.</span></li>
+            </ul>
+            <div class="shot-grid">
+              <figure>
+                <img src="/images/work/lenovo-about.webp" alt="About This Mac panel listing the spoofed MacBook Pro model, processor, memory and Sonoma version" width="1600" height="900" loading="lazy" decoding="async">
+                <figcaption>FIG. 02 — PLATFORM IDENTITY AS REPORTED</figcaption>
+              </figure>
+              <figure>
+                <img src="/images/work/lenovo-desktop.webp" alt="macOS Sonoma desktop on the Lenovo, showing the dock and desktop widgets" width="1600" height="900" loading="lazy" decoding="async">
+                <figcaption>FIG. 03 — DESKTOP, WIDGETS AND DOCK</figcaption>
+              </figure>
+            </div>
+            <p style="margin-top:22px">The machine reports a MacBook Pro identity because that is the platform profile presented to the kernel. The physical hardware is a Lenovo.</p>
+          </section>
+          <section id="limit">
+            <h2>The honest limitation.</h2>
+            <p>Everything worked except the GPU. Intel Iris Xe has no macOS driver, and no amount of configuration changes that — the kernel can use the display, but it cannot accelerate it. Audio, Wi-Fi, Bluetooth, the camera, the touchpad and sleep all behaved.</p>
+            <blockquote>A build that works everywhere except the graphics pipeline is a working computer and a broken promise at the same time. Saying which is which is the interesting part.</blockquote>
+            <p>That is why this page is labelled an archived build rather than a project. It was a successful experiment, not a machine I would hand to someone else and call finished.</p>
+          </section>
+          <section id="lesson">
+            <h2>What I kept.</h2>
+            <p>Three habits survived the project and show up in everything I build now.</p>
+            <ul>
+              <li><b>01</b><span><strong>Read the log before the theory.</strong> Errors are usually specific. Guessing is expensive; evidence is cheap.</span></li>
+              <li><b>02</b><span><strong>Know which layer owns the failure.</strong> Firmware, bootloader, driver, kernel, application — most debugging time is spent in the wrong layer.</span></li>
+              <li><b>03</b><span><strong>Document the working state.</strong> A configuration that only exists in one person’s memory is one reboot away from disappearing.</span></li>
+            </ul>
+            <p style="margin-top:26px"><a href="https://github.com/mosesmakaka/Lenovo-IdeaPad3-11thGenIntel-Opencore-Bootloader" target="_blank" rel="noreferrer noopener">The EFI folder and notes on GitHub ↗</a></p>
+          </section>
+        </div>
+      </section>
+
+      <div class="shell case-foot">
+        <div class="case-next">
+          <p>Back to the rest of the work, or the lab where the boot chain is broken down step by step.</p>
+          <a class="button button-outline" href="/lab/">Open the laboratory <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>

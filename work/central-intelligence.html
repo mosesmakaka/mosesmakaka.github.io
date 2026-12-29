@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>Central Intelligence — research and coordination service</title>
+  <meta name="description" content="A research and coordination service for the TradingDashboard ecosystem: permitted sources in, normalised evidence out, structured intelligence exposed through one API.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/work/central-intelligence.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="Central Intelligence — research and coordination service">
+  <meta property="og:description" content="A research and coordination service for the TradingDashboard ecosystem: permitted sources in, normalised evidence out, structured intelligence exposed through one API.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/work/central-intelligence.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moses Makaka — I make technology make sense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Central Intelligence — research and coordination service">
+  <meta name="twitter:description" content="A research and coordination service for the TradingDashboard ecosystem: permitted sources in, normalised evidence out, structured intelligence exposed through one API.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/" aria-current="page">Work</a>
+        <a href="/lab/">Lab</a>
+        <a href="/journal/">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">    <article>
+      <section class="case-hero shell" aria-labelledby="ci-title">
+        <a class="crumb" href="/work/">← ALL WORK</a>
+        <div class="case-head">
+          <div>
+            <div class="section-kicker"><span>02</span> / OVERVIEW · IN DEVELOPMENT</div>
+            <h1 id="ci-title">Central<br><span class="serif-accent">Intelligence.</span></h1>
+          </div>
+          <p class="case-lead">A research and coordination service for the TradingDashboard ecosystem. It collects permitted market and company information, normalises the evidence, coordinates specialist analysis and exposes structured intelligence through an API.</p>
+        </div>
+        <dl class="spec-list">
+          <div><dt>STATUS</dt><dd>Initial implementation<span>Not production-certified</span></dd></div>
+          <div><dt>ROLE</dt><dd>Design &amp; build<span>Research, service boundary</span></dd></div>
+          <div><dt>RUNTIME</dt><dd>Cloudflare Workers<span>D1 storage</span></dd></div>
+          <div><dt>ACCESS</dt><dd>Public source<span>Proprietary licence</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#why">01 — WHY IT EXISTS</a>
+          <a href="#shape">02 — SHAPE OF THE SERVICE</a>
+          <a href="#boundary">03 — THE BOUNDARY</a>
+          <a href="#status">04 — HONEST STATUS</a>
+        </nav>
+        <div class="prose">
+          <section id="why">
+            <h2>Intelligence is a pipeline, not a page.</h2>
+            <p class="prose-lead">A dashboard is the visible end of a long chain: collection, cleaning, analysis, synthesis, presentation. Most of the difficulty sits in the middle, where evidence has to stay traceable from the screen back to its source.</p>
+            <p>Central Intelligence exists to own that middle. It is deliberately separate from the TradingDashboard application: the service does the research work and publishes structured output, and the application consumes it.</p>
+          </section>
+          <section id="shape">
+            <h2>How the service is organised.</h2>
+            <p>The public repository documents the charter, the architecture, the agent model and the integration boundary. At the level I can describe publicly, the service is a set of cooperating responsibilities rather than one program:</p>
+            <ul>
+              <li><b>01</b><span><strong>Collection.</strong> Scheduled retrieval and refresh of permitted sources, with each item keeping its origin.</span></li>
+              <li><b>02</b><span><strong>Normalisation.</strong> Turning differently-shaped inputs into records that can be compared and audited.</span></li>
+              <li><b>03</b><span><strong>Analysis.</strong> Market and issuer analysis, indicators and event classification on top of those records.</span></li>
+              <li><b>04</b><span><strong>Coordination.</strong> Organising specialist analysis, research questions and follow-ups into a structured result.</span></li>
+              <li><b>05</b><span><strong>Exposure.</strong> A single authenticated HTTP boundary that hands structured intelligence to the application.</span></li>
+            </ul>
+          </section>
+          <section id="boundary">
+            <h2>A boundary is a promise about what you do not share.</h2>
+            <p>The interesting engineering decision was not a library or a framework. It was drawing a line: the private application repository stays private, and the collaboration surface stays public. Nothing in the public side deploys automatically into production, and public changes do not silently reach the private build.</p>
+            <p>That separation is what makes it possible to discuss the work honestly — the architecture and intent can be public without exposing the implementation that people depend on.</p>
+          </section>
+          <section id="status">
+            <h2>Honest status.</h2>
+            <p>This is an initial implementation, imported for controlled collaboration. It is not certified for independent production deployment, and parts of it have not been exercised against real operational load. I would rather write that sentence than imply otherwise.</p>
+            <p>The documentation — charter, decision records, roadmap and integration notes — lives with the source.</p>
+            <p style="margin-top:26px"><a href="https://github.com/mosesmakaka/Central-Intelligence" target="_blank" rel="noreferrer noopener">Central Intelligence on GitHub ↗</a></p>
+          </section>
+        </div>
+      </section>
+
+      <div class="shell case-foot">
+        <div class="case-next">
+          <p>Previous: the dashboard this service feeds.</p>
+          <a class="button button-outline" href="/work/trading-dashboard.html">TradingDashboard <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>TradingDashboard — market and portfolio intelligence</title>
+  <meta name="description" content="A market and portfolio intelligence platform in development: context around price movement, evidence behind a signal and a decision surface instead of a wall of numbers.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/work/trading-dashboard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="TradingDashboard — market and portfolio intelligence">
+  <meta property="og:description" content="A market and portfolio intelligence platform in development: context around price movement, evidence behind a signal and a decision surface instead of a wall of numbers.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/work/trading-dashboard.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moses Makaka — I make technology make sense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TradingDashboard — market and portfolio intelligence">
+  <meta name="twitter:description" content="A market and portfolio intelligence platform in development: context around price movement, evidence behind a signal and a decision surface instead of a wall of numbers.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/" aria-current="page">Work</a>
+        <a href="/lab/">Lab</a>
+        <a href="/journal/">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">    <article>
+      <section class="case-hero shell" aria-labelledby="cs-title">
+        <a class="crumb" href="/work/">← ALL WORK</a>
+        <div class="case-head">
+          <div>
+            <div class="section-kicker"><span>01</span> / CASE STUDY · IN DEVELOPMENT</div>
+            <h1 id="cs-title">TradingDashboard</h1>
+          </div>
+          <p class="case-lead">A market and portfolio intelligence platform. The idea is simple to state and hard to do well: give people context around a price movement, show the evidence behind a signal, and make the next decision easier than the last one.</p>
+        </div>
+        <dl class="spec-list">
+          <div><dt>STATUS</dt><dd>In development<span>Concept, not a launched product</span></dd></div>
+          <div><dt>ROLE</dt><dd>Design &amp; build<span>Product, interface, data</span></dd></div>
+          <div><dt>AREA</dt><dd>Data &amp; finance<span>Decision support</span></dd></div>
+          <div><dt>YEAR</dt><dd>2026<span>Ongoing</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#problem">01 — THE PROBLEM</a>
+          <a href="#approach">02 — THE APPROACH</a>
+          <a href="#public">03 — WHAT IS PUBLIC</a>
+          <a href="#next">04 — WHAT COMES NEXT</a>
+        </nav>
+        <div class="prose">
+          <section id="problem">
+            <h2>Most market tools answer the wrong question.</h2>
+            <p class="prose-lead">A price chart tells you what happened. It rarely tells you why it might matter, how reliable the information is, or what changed since you last looked.</p>
+            <p>That gap is where this project lives. Retail investors get a lot of numbers and very little context: no provenance for the data, no distinction between a strong signal and a coincidence, and no way to keep a thesis intact from one week to the next.</p>
+          </section>
+          <section id="approach">
+            <h2>Treat the data model as the product.</h2>
+            <p>Before designing screens I worked on what a useful record actually contains: the value, where it came from, when it was observed, how it was transformed, and how confident the system should be in it. Interfaces built on top of that structure become honest almost by default — every number on screen can explain itself.</p>
+            <ul>
+              <li><b>01</b><span><strong>Context over spectacle.</strong> A chart is a starting point. The question is what a person should understand after looking at it.</span></li>
+              <li><b>02</b><span><strong>Evidence before signals.</strong> Any derived indicator carries its inputs and the reasoning behind it, so a claim can be checked instead of trusted.</span></li>
+              <li><b>03</b><span><strong>Designed for repetition.</strong> Portfolio work is a routine. The interface has to be fast to revisit, not just impressive the first time.</span></li>
+            </ul>
+          </section>
+          <section id="public">
+            <h2>What is public, and why.</h2>
+            <p>The application itself is a private build. A public repository holds the collaboration surface for Central Intelligence, the research and coordination service that feeds the dashboard — its charter, architecture notes and the API boundary are documented there.</p>
+            <p>The interface study below is an original visualisation of the dashboard concept. It is not a screenshot of a connected system, and the figures are illustrative.</p>
+            <div class="shot-grid">
+              <figure>
+                <div class="project-visual" style="min-height:0;padding:6%">
+                  <div class="dashboard-window" style="transform:none">
+                    <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>PORTFOLIO / INTERFACE STUDY</span><span class="window-live"><i></i> CONCEPT</span></div>
+                    <div class="mock-dashboard">
+                      <div class="mock-sidebar"><b>TD<span>•</span></b><i></i><i></i><i></i><i></i></div>
+                      <div class="mock-main">
+                        <div class="mock-heading"><span>Portfolio overview</span><small>MARKET INTELLIGENCE</small></div>
+                        <div class="mock-metrics"><div><small>PORTFOLIO VALUE</small><b>01<span> / </span>01</b><em>One view. Better context.</em></div><div><small>MARKET SIGNAL</small><b class="signal">↗</b><em>Patterns, not predictions.</em></div></div>
+                        <div class="chart-panel"><div class="chart-label">PERFORMANCE / CONCEPT</div><svg viewBox="0 0 620 180" role="img" aria-label="Abstract rising data line"><defs><linearGradient id="chartFill2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c5f467" stop-opacity=".28"/><stop offset="1" stop-color="#c5f467" stop-opacity="0"/></linearGradient></defs><path d="M0 145 C35 136 42 150 78 125 S130 140 166 105 S220 120 258 90 S315 112 352 72 S410 92 448 55 S505 78 540 34 S590 47 620 12 L620 180 L0 180Z" fill="url(#chartFill2)"/><path d="M0 145 C35 136 42 150 78 125 S130 140 166 105 S220 120 258 90 S315 112 352 72 S410 92 448 55 S505 78 540 34 S590 47 620 12" fill="none" stroke="#c5f467" stroke-width="3"/></svg></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>FIG. 01 — PORTFOLIO VIEW, CONCEPT</figcaption>
+              </figure>
+              <figure>
+                <div class="project-visual" style="min-height:0;padding:6%">
+                  <div class="dashboard-window" style="transform:none">
+                    <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>EVIDENCE / INTERFACE STUDY</span><span class="window-live"><i></i> CONCEPT</span></div>
+                    <div class="mock-dashboard">
+                      <div class="mock-sidebar"><b>TD<span>•</span></b><i></i><i></i><i></i><i></i></div>
+                      <div class="mock-main">
+                        <div class="mock-heading"><span>Evidence trail</span><small>PROVENANCE</small></div>
+                        <div class="mock-metrics"><div><small>SOURCE</small><b class="signal">✓</b><em>Recorded at ingest.</em></div><div><small>REVISIONS</small><b>03</b><em>Every change kept.</em></div></div>
+                        <div class="chart-panel"><div class="chart-label">DERIVED INDICATOR / CONCEPT</div><svg viewBox="0 0 620 180" role="img" aria-label="Abstract indicator line"><path d="M0 60 L62 74 L124 58 L186 92 L248 84 L310 110 L372 96 L434 128 L496 118 L558 146 L620 138" fill="none" stroke="#c5f467" stroke-width="3" stroke-linejoin="round"/><g stroke="rgba(235,242,232,.09)"><line x1="0" y1="45" x2="620" y2="45"/><line x1="0" y1="105" x2="620" y2="105"/><line x1="0" y1="165" x2="620" y2="165"/></g></svg></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>FIG. 02 — EVIDENCE TRAIL, CONCEPT</figcaption>
+              </figure>
+            </div>
+            <p style="margin-top:26px"><a href="https://github.com/mosesmakaka/Central-Intelligence" target="_blank" rel="noreferrer noopener">Central Intelligence on GitHub ↗</a></p>
+          </section>
+          <section id="next">
+            <h2>What comes next.</h2>
+            <p>Closing the loop between a recorded observation and a decision someone can revisit: a portfolio journal that remembers why a position existed, clearer language around uncertainty, and a much smaller surface area than a conventional trading terminal.</p>
+            <p>It is deliberately unfinished. When it is ready to be judged as a product rather than a study, this page will say so — and the status label will change.</p>
+          </section>
+        </div>
+      </section>
+
+      <div class="shell case-foot">
+        <div class="case-next">
+          <p>Next: the research and coordination service behind the dashboard.</p>
+          <a class="button button-outline" href="/work/central-intelligence.html">Central Intelligence <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>
