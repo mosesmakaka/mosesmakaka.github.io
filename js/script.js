@@ -13,7 +13,7 @@
   const navLinks = document.getElementById('nav-links');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const year = document.getElementById('year');
-  const desktopNavigation = window.matchMedia('(min-width: 901px)');
+  const desktopNavigation = window.matchMedia('(min-width: 681px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const THEME_STORAGE_KEY = 'portfolio-theme';
