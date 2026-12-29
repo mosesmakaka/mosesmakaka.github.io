@@ -1,72 +1,160 @@
+/*
+ * Shared site behaviour.
+ *
+ * Keep this file presentation-agnostic: the visual system lives in css/style.css.
+ * Each enhancement is optional and guarded so pages remain usable without it.
+ */
 (() => {
+  'use strict';
+
   const root = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');
   const menuToggle = document.getElementById('menu-toggle');
   const navLinks = document.getElementById('nav-links');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const year = document.getElementById('year');
+  const desktopNavigation = window.matchMedia('(min-width: 901px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (year) year.textContent = new Date().getFullYear();
+  const THEME_STORAGE_KEY = 'portfolio-theme';
+  const THEME_COLORS = {
+    dark: '#090b0d',
+    light: '#f1f2ed'
+  };
 
-  // Dark is the designed default; a visitor's explicit choice overrides it.
-  const storedTheme = (() => {
-    try { return localStorage.getItem('portfolio-theme'); } catch (_) { return null; }
-  })();
-  const initialTheme = storedTheme || 'dark';
-
-  function setTheme(theme) {
-    root.classList.toggle('light', theme === 'light');
-    if (themeToggle) {
-      themeToggle.innerHTML = theme === 'light'
-        ? '<span class="theme-icon" aria-hidden="true">◐</span>'
-        : '<span class="theme-icon" aria-hidden="true">☼</span>';
-      themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-    }
-    try { localStorage.setItem('portfolio-theme', theme); } catch (_) { /* Storage may be unavailable. */ }
+  if (year) {
+    year.textContent = String(new Date().getFullYear());
   }
 
-  setTheme(initialTheme);
+  function readStoredTheme() {
+    try {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return stored === 'light' || stored === 'dark' ? stored : 'dark';
+    } catch {
+      return 'dark';
+    }
+  }
+
+  function applyTheme(theme, persist = false) {
+    const nextTheme = theme === 'light' ? 'light' : 'dark';
+    const isLight = nextTheme === 'light';
+
+    root.classList.toggle('light', isLight);
+
+    const icon = themeToggle?.querySelector('.theme-icon');
+    if (icon) {
+      icon.textContent = isLight ? '◐' : '☼';
+    }
+
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        'aria-label',
+        isLight ? 'Switch to dark theme' : 'Switch to light theme'
+      );
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+    }
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', THEME_COLORS[nextTheme]);
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch {
+        // The theme still works for this page view when storage is unavailable.
+      }
+    }
+  }
+
+  applyTheme(readStoredTheme());
+
   themeToggle?.addEventListener('click', () => {
-    setTheme(root.classList.contains('light') ? 'dark' : 'light');
+    const nextTheme = root.classList.contains('light') ? 'dark' : 'light';
+    applyTheme(nextTheme, true);
   });
 
-  function closeMenu() {
-    navLinks?.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    menuToggle?.setAttribute('aria-label', 'Open menu');
+  function setMenuOpen(isOpen) {
+    if (!navLinks || !menuToggle) return;
+
+    navLinks.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  }
+
+  function closeMenu({ restoreFocus = false } = {}) {
+    if (!navLinks?.classList.contains('open')) return;
+
+    setMenuOpen(false);
+
+    if (restoreFocus) {
+      menuToggle?.focus();
+    }
   }
 
   menuToggle?.addEventListener('click', () => {
-    const isOpen = navLinks?.classList.toggle('open') ?? false;
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    const isOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
+    setMenuOpen(isOpen);
   });
 
-  navLinks?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
+  navLinks?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => closeMenu());
   });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeMenu({ restoreFocus: true });
+    }
+  });
+
   document.addEventListener('click', event => {
     if (!navLinks?.classList.contains('open')) return;
-    if (!navLinks.contains(event.target) && !menuToggle?.contains(event.target)) closeMenu();
+
+    const clickedInsideNavigation = navLinks.contains(event.target);
+    const clickedMenuButton = menuToggle?.contains(event.target);
+
+    if (!clickedInsideNavigation && !clickedMenuButton) {
+      closeMenu();
+    }
   });
 
-  // Reveal sections as they enter the viewport; content remains visible without JS.
+  // If a mobile menu is open when the viewport becomes desktop-sized,
+  // clear its mobile state instead of carrying it into the desktop layout.
+  desktopNavigation.addEventListener?.('change', event => {
+    if (event.matches) closeMenu();
+  });
+
+  // Progressive enhancement: content is visible by default in CSS. JavaScript
+  // only adds the reveal class; reduced-motion users skip the reveal entirely.
   const revealTargets = document.querySelectorAll(
-    '.hero-copy, .hero-art, .section-kicker, .intro-grid, .capability-strip, .feature-project, .project-grid, .case-head, .spec-list, .case-figure, .case-body, .approach-grid, .contact-inner'
+    '.hero-copy, .hero-art, .section-kicker, .intro-grid, .capability-strip, ' +
+    '.feature-project, .project-grid, .case-head, .spec-list, .case-figure, ' +
+    '.case-body, .approach-grid, .contact-inner'
   );
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealTargets.forEach(target => revealObserver.observe(target));
-  } else {
+
+  function revealAll() {
     revealTargets.forEach(target => target.classList.add('is-visible'));
   }
-  // Failsafe: never leave content hidden if the observer misses an element.
-  window.setTimeout(() => revealTargets.forEach(t => t.classList.add('is-visible')), 6000);
+
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -35px 0px'
+    });
+
+    revealTargets.forEach(target => revealObserver.observe(target));
+
+    // Failsafe: an unusual viewport/observer condition must never leave
+    // important content hidden indefinitely.
+    window.setTimeout(revealAll, 6000);
+  }
 })();
