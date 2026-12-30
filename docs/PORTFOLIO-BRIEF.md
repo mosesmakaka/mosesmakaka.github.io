@@ -64,7 +64,13 @@ The homepage should make the primary story clear within the first screen, then l
 - The site may explain investigation, hardware/software compatibility, boot flow and troubleshooting.
 - Do not imply official Apple support or perfect hardware compatibility.
 
-### D. Technical support and practical technology
+### D. OptiPlex 3050 workstation
+- Public repository: https://github.com/mosesmakaka/Optiplex-3050-SFF-EFI-Bootloader
+- Present as a hardware-specific OpenCore/macOS workstation experiment on a Dell OptiPlex 3050 SFF.
+- Explain hardware identification, firmware/EFI configuration, driver selection, troubleshooting and hardware reuse.
+- Do not imply official Apple support, universal compatibility or that every component is guaranteed to work after updates.
+
+### E. Technical support and practical technology
 - The owner has described technical support experience and practical setup work.
 - Examples include Dolby Digital setup/customisation on Sony home-theatre systems, Yamaha amplifiers and speakers for events.
 - Use these as examples of hands-on troubleshooting and systems configuration where the wording remains accurate.
