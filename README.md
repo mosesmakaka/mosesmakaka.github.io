@@ -24,6 +24,8 @@ work/index.html                    project index
 work/trading-dashboard.html        TradingDashboard case study
 work/central-intelligence.html     Central Intelligence case study
 work/hackintosh.html               archived Lenovo/OpenCore case study
+work/optiplex-macos.html            OptiPlex 3050 macOS workstation case study
+work/technical-support.html         technical support and AV experience case study
 lab/index.html                     interactive browser demonstrations
 journal/index.html                 notes index
 journal/*.html                     individual notes
