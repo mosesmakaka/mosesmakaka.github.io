@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>OptiPlex 3050 macOS Workstation — Moses Makaka</title>
+  <meta name="description" content="A hardware-aware OpenCore macOS workstation build on a Dell OptiPlex 3050 SFF, exploring firmware configuration, drivers and practical hardware reuse.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/work/optiplex-macos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="OptiPlex 3050 macOS Workstation — Moses Makaka">
+  <meta property="og:description" content="A hardware-aware OpenCore macOS workstation build on a Dell OptiPlex 3050 SFF.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/work/optiplex-macos.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OptiPlex 3050 macOS Workstation — Moses Makaka">
+  <meta name="twitter:description" content="A hardware-aware OpenCore macOS workstation build on a Dell OptiPlex 3050 SFF.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links"><a href="/work/" aria-current="page">Work</a><a href="/lab/">Lab</a><a href="/journal/">Journal</a><a href="/about/">About</a><a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a></div>
+      <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button></div>
+    </nav>
+  </header>
+  <main id="main">
+    <article>
+      <section class="case-hero shell" aria-labelledby="case-title">
+        <a class="crumb" href="/work/">← ALL WORK</a>
+        <div class="case-head">
+          <div><div class="section-kicker"><span>03</span> / SYSTEMS CASE STUDY · DOCUMENTED BUILD</div><h1 id="case-title">A second life for an<br><span class="serif-accent">enterprise desktop.</span></h1></div>
+          <p class="case-lead">A Dell OptiPlex 3050 Small Form Factor is not new hardware. It is, however, a useful platform for understanding how firmware, bootloaders, drivers and operating systems fit together. I configured it as a macOS workstation using OpenCore, treating compatibility as an engineering problem rather than a one-click installation.</p>
+        </div>
+        <dl class="spec-list">
+          <div><dt>MACHINE</dt><dd>Dell OptiPlex 3050<span>Small Form Factor</span></dd></div>
+          <div><dt>PROCESSOR</dt><dd>Intel Core i3-7100<span>Kaby Lake · Intel HD 630</span></dd></div>
+          <div><dt>BOOTLOADER</dt><dd>OpenCore<span>Hardware-specific EFI</span></dd></div>
+          <div><dt>STATUS</dt><dd>Documented build<span>Experimental, hardware-specific</span></dd></div>
+        </dl>
+      </section>
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#why">01 — WHY REUSE IT</a><a href="#configuration">02 — CONFIGURATION</a><a href="#debugging">03 — TROUBLESHOOTING</a><a href="#limits">04 — LIMITS &amp; LESSONS</a>
+        </nav>
+        <div class="prose">
+          <section id="why">
+            <h2>Old hardware is not automatically obsolete.</h2>
+            <p class="prose-lead">An enterprise desktop can remain useful long after its original deployment. The interesting question is not whether it can imitate a newer machine, but whether its real capabilities can be understood and put to work safely.</p>
+            <p>This build gave me a practical environment for investigating the relationship between a relatively modest Intel platform and an operating system designed for a different hardware ecosystem. It also reinforced a sustainability principle: extending the useful life of existing equipment can be a better starting point than replacing it by default.</p>
+          </section>
+          <section id="configuration">
+            <h2>Compatibility is a stack of decisions.</h2>
+            <p>The configuration is specific to the OptiPlex 3050 SFF and its Kaby Lake platform. OpenCore provides the boot path, while the EFI configuration describes the hardware and loads the components needed for the system to start.</p>
+            <ul>
+              <li><b>01</b><span><strong>Start with the hardware.</strong> Identify the CPU generation, integrated graphics, network controller and firmware options before choosing a configuration.</span></li>
+              <li><b>02</b><span><strong>Build a coherent EFI.</strong> Keep the bootloader configuration, ACPI adjustments, kernel extensions and platform identity aligned with the actual machine.</span></li>
+              <li><b>03</b><span><strong>Resolve devices individually.</strong> Networking, audio, graphics and USB behaviour each have their own compatibility requirements; a successful boot does not prove that every subsystem works.</span></li>
+              <li><b>04</b><span><strong>Verify the result on the target machine.</strong> A configuration file is only a hypothesis until the hardware has been tested.</span></li>
+            </ul>
+            <p>The public repository contains the EFI project and its installation notes. The repository documentation describes a tested Tahoe configuration; the exact behaviour can vary with hardware revisions, firmware and software updates.</p>
+            <p style="margin-top:24px"><a href="https://github.com/mosesmakaka/Optiplex-3050-SFF-EFI-Bootloader" target="_blank" rel="noreferrer noopener">View the OptiPlex 3050 EFI repository ↗</a></p>
+          </section>
+          <section id="debugging">
+            <h2>Booting is only the first checkpoint.</h2>
+            <p>Getting an operating system to start is a visible milestone, but the more useful work begins when individual devices behave inconsistently. Network adapters, USB ports, audio and graphics need to be evaluated separately. A configuration that boots can still have weak points in day-to-day use.</p>
+            <p>My approach is to isolate the layer responsible for a symptom, change one variable at a time and record the working state. That avoids turning troubleshooting into a sequence of unrelated guesses.</p>
+          </section>
+          <section id="limits">
+            <h2>What this project does — and does not — prove.</h2>
+            <p>This is a hardware-specific macOS compatibility experiment, not an officially supported Apple configuration or a general-purpose installation guide. The public repository is useful evidence of the EFI work, but it does not establish that every component or future update will work on every OptiPlex 3050.</p>
+            <p>The value of the project is the practical investigation: hardware identification, firmware configuration, driver selection, troubleshooting and documentation. It also shows how an older enterprise machine can be repurposed for a specific technical workflow instead of being discarded simply because it is no longer new.</p>
+            <blockquote>When a system fails, the useful question is not just “what broke?” It is “which layer owns the failure, and what evidence would prove it?”</blockquote>
+          </section>
+        </div>
+      </section>
+      <div class="shell case-foot"><div class="case-next"><p>Another systems experiment: macOS on an unsupported laptop, including its graphics limitation.</p><a class="button button-outline" href="/work/hackintosh.html">Lenovo IdeaPad case study <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+  </main>
+  <footer class="site-footer shell"><a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a><span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span><a href="#top">BACK TO TOP ↑</a></footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>
