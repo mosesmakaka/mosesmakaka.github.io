@@ -63,6 +63,37 @@
         </dl>
       </section>
 
+      <figure class="system-figure shell">
+        <div class="system-figure-head">
+          <span>MODEL / 01</span>
+          <span>CONCEPTUAL DOMAIN FLOW</span>
+        </div>
+        <svg viewBox="0 0 1120 270" role="img" aria-labelledby="supply-flow-title supply-flow-desc">
+          <title id="supply-flow-title">Supply-chain domain flow</title>
+          <desc id="supply-flow-desc">Raw-material producers supply factories, factories supply markets, and customers purchase goods. A separate SQLite persistence layer stores supported business entities and inventory items.</desc>
+          <defs>
+            <marker id="supply-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" stroke-width="1"/></marker>
+          </defs>
+          <g class="flow-lines" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#supply-arrow)">
+            <path d="M235 74H305"/><path d="M505 74H575"/><path d="M775 74H845"/>
+            <path d="M675 112V170H560V196"/>
+          </g>
+          <g class="flow-nodes">
+            <rect x="35" y="34" width="200" height="80" rx="3"/><rect x="305" y="34" width="200" height="80" rx="3"/>
+            <rect x="575" y="34" width="200" height="80" rx="3"/><rect x="845" y="34" width="200" height="80" rx="3"/>
+            <rect class="flow-storage" x="400" y="196" width="320" height="54" rx="3"/>
+          </g>
+          <g class="flow-labels" text-anchor="middle">
+            <text x="135" y="67">01 / PRODUCERS</text><text x="135" y="89" class="flow-sub">Raw materials</text>
+            <text x="405" y="67">02 / FACTORIES</text><text x="405" y="89" class="flow-sub">Manufacturing</text>
+            <text x="675" y="67">03 / MARKETS</text><text x="675" y="89" class="flow-sub">Retail &amp; pricing</text>
+            <text x="945" y="67">04 / CUSTOMERS</text><text x="945" y="89" class="flow-sub">Purchases</text>
+            <text x="560" y="229">SQLITE / LOCAL PERSISTENCE</text>
+          </g>
+        </svg>
+        <figcaption><span>DOMAIN MODEL</span><span>Persistence contribution covers supported business entities and inventory items; customer records are outside the visible save/load flow.</span></figcaption>
+      </figure>
+
       <section class="case-body shell">
         <nav class="case-index" aria-label="Sections">
           <a href="#context">01 — THE EXISTING SYSTEM</a>

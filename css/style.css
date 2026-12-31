@@ -456,3 +456,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     transition-duration: .01ms !important;
   }
 }
+
+/* Project-specific case-study visual: supply-chain domain and persistence flow. */
+.system-figure { margin-top: 12px; margin-bottom: clamp(56px, 8vw, 108px); padding: clamp(18px, 3vw, 34px); border: 1px solid var(--line); background: linear-gradient(145deg, var(--bg-soft), color-mix(in srgb, var(--panel) 76%, var(--bg))); }
+.system-figure-head, .system-figure figcaption { display: flex; justify-content: space-between; gap: 18px; color: var(--faint); font: 9px var(--mono); letter-spacing: .12em; }
+.system-figure-head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.system-figure svg { display: block; width: 100%; height: auto; margin: 18px 0; overflow: visible; color: var(--accent); }
+.system-figure .flow-nodes rect { fill: var(--panel); stroke: color-mix(in srgb, var(--accent) 58%, var(--line)); }
+.system-figure .flow-nodes .flow-storage { fill: color-mix(in srgb, var(--accent) 9%, var(--panel)); stroke-dasharray: 4 4; }
+.system-figure .flow-lines { color: var(--accent); }
+.system-figure .flow-labels { fill: var(--text); font: 11px var(--mono); letter-spacing: .07em; }
+.system-figure .flow-labels .flow-sub { fill: var(--muted); font: 10px var(--sans); letter-spacing: 0; }
+.system-figure figcaption { padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.7; letter-spacing: .04em; }
+.system-figure figcaption span:last-child { max-width: 70%; text-align: right; text-transform: none; font-family: var(--sans); font-size: 11px; }
+@media (max-width: 680px) {
+  .system-figure { padding: 14px; }
+  .system-figure-head, .system-figure figcaption { flex-direction: column; gap: 7px; }
+  .system-figure figcaption span:last-child { max-width: none; text-align: left; }
+}
+@media (max-width: 480px) {
+  .system-figure svg { min-width: 620px; }
+  .system-figure { overflow-x: auto; }
+}
