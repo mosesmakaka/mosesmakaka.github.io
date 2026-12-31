@@ -63,6 +63,32 @@
           <section id="configuration">
             <h2>Compatibility is a stack of decisions.</h2>
             <p>The configuration is specific to the OptiPlex 3050 SFF and its Kaby Lake platform. OpenCore provides the boot path, while the EFI configuration describes the hardware and loads the components needed for the system to start.</p>
+
+            <figure class="compatibility-figure" aria-labelledby="compatibility-caption">
+              <div class="compatibility-head"><span>BOOT + DEVICE MODEL / 01</span><span>OPTIPLEX 3050 SFF</span></div>
+              <svg viewBox="0 0 720 300" role="img" aria-labelledby="compatibility-title compatibility-desc">
+                <title id="compatibility-title">OptiPlex 3050 macOS compatibility stack</title>
+                <desc id="compatibility-desc">A layered view from Dell OptiPlex 3050 hardware, through UEFI firmware and OpenCore, to macOS and hardware-specific ACPI and kernel extensions. Device support must be verified individually after boot.</desc>
+                <defs><marker id="compat-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs>
+                <g class="compat-stack">
+                  <rect x="22" y="18" width="676" height="48" rx="2"/>
+                  <text x="42" y="38" class="compat-index">04 / OPERATING SYSTEM</text><text x="42" y="55" class="compat-label">macOS Tahoe</text>
+                  <rect x="22" y="88" width="676" height="48" rx="2"/>
+                  <text x="42" y="108" class="compat-index">03 / BOOT + DEVICE SUPPORT</text><text x="42" y="125" class="compat-label">OpenCore · ACPI · kernel extensions</text>
+                  <rect x="22" y="158" width="676" height="48" rx="2"/>
+                  <text x="42" y="178" class="compat-index">02 / FIRMWARE</text><text x="42" y="195" class="compat-label">UEFI configuration</text>
+                  <rect x="22" y="228" width="676" height="48" rx="2"/>
+                  <text x="42" y="248" class="compat-index">01 / PHYSICAL PLATFORM</text><text x="42" y="265" class="compat-label">Core i3-7100 · Kaby Lake · Intel HD 630</text>
+                </g>
+                <g class="compat-connectors" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#compat-arrow)">
+                  <path d="M360 68 V84"/><path d="M360 138 V154"/><path d="M360 208 V224"/>
+                </g>
+                <text x="690" y="82" class="compat-side-note" text-anchor="end">VERIFY</text>
+                <text x="690" y="152" class="compat-side-note" text-anchor="end">CONFIGURE</text>
+                <text x="690" y="222" class="compat-side-note" text-anchor="end">IDENTIFY</text>
+              </svg>
+              <figcaption id="compatibility-caption"><span>FIG. 01 — THE COMPATIBILITY STACK</span><span>Conceptual view of the layers described in this build. A successful boot does not prove that every device is fully supported.</span></figcaption>
+            </figure>
             <ul>
               <li><b>01</b><span><strong>Start with the hardware.</strong> Identify the CPU generation, integrated graphics, network controller and firmware options before choosing a configuration.</span></li>
               <li><b>02</b><span><strong>Build a coherent EFI.</strong> Keep the bootloader configuration, ACPI adjustments, kernel extensions and platform identity aligned with the actual machine.</span></li>
