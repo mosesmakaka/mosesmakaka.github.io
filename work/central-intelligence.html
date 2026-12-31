@@ -81,6 +81,55 @@
           <section id="shape">
             <h2>How the service is organised.</h2>
             <p>The public repository documents the charter, the architecture, the agent model and the integration boundary. At the level I can describe publicly, the service is a set of cooperating responsibilities rather than one program:</p>
+
+            <figure class="architecture-figure" aria-labelledby="ci-architecture-caption">
+              <div class="architecture-figure-head"><span>SERVICE MAP / 01</span><span>DOCUMENTED MODULE BOUNDARIES</span></div>
+              <svg viewBox="0 0 760 390" role="img" aria-labelledby="ci-architecture-title ci-architecture-desc">
+                <title id="ci-architecture-title">Central Intelligence service architecture</title>
+                <desc id="ci-architecture-desc">Permitted source records enter the collection and source registry modules. Normalised evidence feeds analysis, indicators and event classification. Research, desk and specialist coordination assemble structured output. The Worker entry point exposes an authenticated HTTP API, with D1 and Workers AI listed as runtime bindings. This is a documented module map, not a verified deployment topology.</desc>
+                <defs>
+                  <marker id="ci-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="none" stroke="currentColor" stroke-width="1.2"/></marker>
+                </defs>
+                <g class="architecture-lines" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ci-arrow)">
+                  <path d="M174 96 H218"/><path d="M368 96 H412"/><path d="M562 96 H606"/>
+                  <path d="M293 130 V194 H293 V222"/><path d="M487 130 V194 H487 V222"/>
+                  <path d="M368 258 H412"/><path d="M680 130 V258 H606"/>
+                </g>
+                <g class="architecture-node architecture-source">
+                  <rect x="18" y="58" width="156" height="76" rx="3"/>
+                  <text x="34" y="83" class="architecture-index">01 / INPUT</text><text x="34" y="106" class="architecture-label">Permitted sources</text><text x="34" y="122" class="architecture-sub">Origin retained</text>
+                </g>
+                <g class="architecture-node">
+                  <rect x="218" y="58" width="150" height="76" rx="3"/>
+                  <text x="234" y="83" class="architecture-index">02 / INGEST</text><text x="234" y="106" class="architecture-label">Collector + sources</text><text x="234" y="122" class="architecture-sub">Refresh workflow</text>
+                </g>
+                <g class="architecture-node">
+                  <rect x="412" y="58" width="150" height="76" rx="3"/>
+                  <text x="428" y="83" class="architecture-index">03 / ANALYSE</text><text x="428" y="106" class="architecture-label">Analysis modules</text><text x="428" y="122" class="architecture-sub">Indicators + events</text>
+                </g>
+                <g class="architecture-node architecture-output">
+                  <rect x="606" y="58" width="136" height="76" rx="3"/>
+                  <text x="622" y="83" class="architecture-index">04 / EXPOSE</text><text x="622" y="106" class="architecture-label">Worker API</text><text x="622" y="122" class="architecture-sub">Auth checks</text>
+                </g>
+                <g class="architecture-node architecture-coordination">
+                  <rect x="218" y="222" width="150" height="72" rx="3"/>
+                  <text x="234" y="247" class="architecture-index">COORDINATION</text><text x="234" y="270" class="architecture-label">Research + desk</text><text x="234" y="286" class="architecture-sub">Questions + follow-ups</text>
+                </g>
+                <g class="architecture-node architecture-coordination">
+                  <rect x="412" y="222" width="150" height="72" rx="3"/>
+                  <text x="428" y="247" class="architecture-index">SPECIALISTS</text><text x="428" y="270" class="architecture-label">Team module</text><text x="428" y="286" class="architecture-sub">Model coordination</text>
+                </g>
+                <g class="architecture-runtime">
+                  <rect x="18" y="326" width="724" height="42" rx="2"/>
+                  <text x="34" y="352" class="architecture-runtime-label">RUNTIME TARGET</text>
+                  <text x="185" y="352" class="architecture-runtime-value">Cloudflare Workers</text>
+                  <text x="390" y="352" class="architecture-runtime-value">D1 persistence</text>
+                  <text x="560" y="352" class="architecture-runtime-value">Workers AI binding</text>
+                </g>
+                <path class="architecture-runtime-link" d="M293 294 V326 M487 294 V326" fill="none" stroke="currentColor" stroke-dasharray="3 5"/>
+              </svg>
+              <figcaption id="ci-architecture-caption"><span>FIG. 01 — MODULE-LEVEL ARCHITECTURE</span><span>Derived from the public repository README. This describes intended module responsibilities, not a verified running service or deployment topology.</span></figcaption>
+            </figure>
             <ul>
               <li><b>01</b><span><strong>Collection.</strong> Scheduled retrieval and refresh of permitted sources, with each item keeping its origin.</span></li>
               <li><b>02</b><span><strong>Normalisation.</strong> Turning differently-shaped inputs into records that can be compared and audited.</span></li>
