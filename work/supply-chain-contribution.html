@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>Supply-chain simulation contribution — Moses Makaka</title>
+  <meta name="description" content="A clearly attributed contribution to a Java Swing supply-chain simulation: desktop UI modernisation, SQLite persistence and schema handling.">
+  <link rel="canonical" href="https://mosesmakaka.github.io/work/supply-chain-contribution.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Moses Makaka">
+  <meta property="og:title" content="Supply-chain simulation contribution — Moses Makaka">
+  <meta property="og:description" content="Java Swing UI modernisation and SQLite persistence contributed to an existing supply-chain simulation.">
+  <meta property="og:url" content="https://mosesmakaka.github.io/work/supply-chain-contribution.html">
+  <meta property="og:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Supply-chain simulation contribution — Moses Makaka">
+  <meta name="twitter:description" content="Java Swing UI modernisation and SQLite persistence contributed to an existing supply-chain simulation.">
+  <meta name="twitter:image" content="https://mosesmakaka.github.io/images/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/" aria-current="page">Work</a>
+        <a href="/lab/">Lab</a>
+        <a href="/journal/">Journal</a>
+        <a href="/about/">About</a>
+        <a href="/#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <article>
+      <section class="case-hero shell" aria-labelledby="case-title">
+        <a class="crumb" href="/work/">← ALL WORK</a>
+        <div class="case-head">
+          <div>
+            <div class="section-kicker"><span>06</span> / CONTRIBUTION · JAVA DESKTOP</div>
+            <h1 id="case-title">A supply chain,<br><span class="serif-accent">made tangible.</span></h1>
+          </div>
+          <p class="case-lead">I contributed interface modernisation and local data persistence to an existing Java Swing simulation of a supply chain. This is a contribution case study, not a claim that I created the original application: the repository credits Batu Önlükuş as the original project author.</p>
+        </div>
+        <dl class="spec-list">
+          <div><dt>PROJECT</dt><dd>Java Swing simulation<span>Existing CS102 term project</span></dd></div>
+          <div><dt>ORIGINAL AUTHOR</dt><dd>Batu Önlükuş<span>Credited in the source repository</span></dd></div>
+          <div><dt>MY CONTRIBUTION</dt><dd>UI &amp; persistence<span>Reusable components, SQLite save/load</span></dd></div>
+          <div><dt>STATUS</dt><dd>Archived contribution<span>Source available; not presented as a deployed product</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="case-body shell">
+        <nav class="case-index" aria-label="Sections">
+          <a href="#context">01 — THE EXISTING SYSTEM</a>
+          <a href="#interface">02 — UI CONTRIBUTION</a>
+          <a href="#persistence">03 — PERSISTENCE</a>
+          <a href="#limits">04 — SCOPE &amp; LIMITS</a>
+        </nav>
+        <div class="prose">
+          <section id="context">
+            <h2>Model a chain of real interactions.</h2>
+            <p class="prose-lead">The application represents a small supply chain in which raw-material producers supply factories, factories manufacture goods, markets set retail prices and customers purchase products.</p>
+            <p>The existing codebase separates domain objects, interaction logic and Swing screens into model, controller and view packages. Its domain model includes shared entity and item abstractions, a producer interface and custom exceptions for business-rule failures such as insufficient funds, resources or storage.</p>
+            <p>The original project is credited to Batu Önlükuş in the repository README. My work extended that codebase; it did not originate the simulation or its underlying domain model.</p>
+          </section>
+
+          <section id="interface">
+            <h2>Make the desktop interface more coherent.</h2>
+            <p>I worked on a reusable visual layer rather than styling every window independently. The contribution introduced shared colour and icon definitions, custom button and panel components, and more consistent spacing and selection feedback across the main entity lists.</p>
+            <ul>
+              <li><b>01</b><span><strong>Shared UI components.</strong> Centralised colour and icon definitions, with reusable button and panel classes.</span></li>
+              <li><b>02</b><span><strong>More consistent layouts.</strong> Refined list screens with GridBagLayout and shared layout helpers instead of relying on one-off positioning.</span></li>
+              <li><b>03</b><span><strong>Clearer actions.</strong> Added more recognisable controls and confirmation or selection feedback in the relevant screens.</span></li>
+            </ul>
+          </section>
+
+          <section id="persistence">
+            <h2>Give the simulation a way to retain state.</h2>
+            <p>The contribution added a SQLite-backed persistence helper. It stores business-entity records and their inventory items, uses prepared statements for database writes, and distinguishes entity types so records can be loaded into the appropriate collections.</p>
+            <p>The main window gained background save and load actions for factories, markets and raw-material producers. The persistence work also included a migration check for the entity-type column, an upsert path for existing records, retry handling for database-lock errors and WAL journal mode.</p>
+            <p>This should be read as a practical persistence layer added to the existing simulation, not as a claim of complete database coverage: the visible Save/Load flow does not include customer records.</p>
+          </section>
+
+          <section id="limits">
+            <h2>Be precise about what this demonstrates.</h2>
+            <p>This contribution demonstrates Java desktop UI work, separation of interface concerns, JDBC-based persistence and the handling of evolving local database schemas. It does not demonstrate a deployed service, a production database platform or a fully tested commercial application.</p>
+            <p>The repository's original setup notes also need updating: the later SQLite code uses the <code>jdbc:sqlite:</code> driver, but the README's original “no external libraries” statement does not document that driver requirement. A clean build should make the SQLite JDBC dependency explicit rather than assume it is present.</p>
+            <p>For the complete source and the original project context, see the <a href="https://github.com/mosesmakaka/supply-chain-management-system" target="_blank" rel="noreferrer noopener">public repository ↗</a>. The README there credits Batu Önlükuş as the original author.</p>
+          </section>
+        </div>
+      </section>
+
+      <div class="shell case-foot">
+        <div class="case-next">
+          <p>Another example of working from the system outward: hardware, firmware and operating-system compatibility.</p>
+          <a class="button button-outline" href="/work/optiplex-macos.html">OptiPlex workstation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="/" aria-label="Moses Makaka — home"><span class="wordmark-mark">M.</span><span>MOSES MAKAKA</span></a>
+    <span>BUILT WITH CURIOSITY. © <span id="year">2026</span></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+  <script src="/js/script.js"></script>
+</body>
+</html>
