@@ -525,3 +525,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .compatibility-figure svg { width: 620px; max-width: none; }
   .compatibility-figure figcaption span:last-child { max-width: none; text-align: left; }
 }
+
+/* TradingDashboard / Ziidi Assist: documented product information flow. */
+.product-map { margin: 34px 0 42px; padding: clamp(16px, 2.8vw, 30px); border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 72%, var(--bg)); }
+.product-map-head, .product-map figcaption { display: flex; justify-content: space-between; gap: 16px; color: var(--faint); font: 9px var(--mono); letter-spacing: .11em; }
+.product-map-head { padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.product-map svg { display: block; width: 100%; height: auto; margin: 18px 0; color: var(--accent); }
+.product-map-input rect { fill: var(--bg); stroke: var(--line); }
+.product-map-core rect { fill: color-mix(in srgb, var(--accent) 9%, var(--bg)); stroke: color-mix(in srgb, var(--accent) 58%, var(--line)); }
+.product-map-output rect { fill: var(--bg); stroke: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.product-map-index { fill: var(--accent); font: 9px var(--mono); letter-spacing: .08em; }
+.product-map-label { fill: var(--text); font: 11px var(--mono); }
+.product-map-core-label { fill: var(--text); font: 13px var(--mono); }
+.product-map-sub { fill: var(--muted); font: 9px var(--sans); }
+.product-map-connectors { opacity: .8; }
+.product-map-footnote { fill: var(--faint); font: 9px var(--mono); letter-spacing: .08em; }
+.product-map figcaption { padding-top: 15px; border-top: 1px solid var(--line); line-height: 1.7; letter-spacing: .03em; }
+.product-map figcaption span:last-child { max-width: 68%; text-align: right; text-transform: none; font: 11px/1.65 var(--sans); color: var(--muted); }
+@media (max-width: 680px) {
+  .product-map { padding: 14px; overflow-x: auto; }
+  .product-map-head, .product-map figcaption { flex-direction: column; gap: 7px; }
+  .product-map svg { width: 680px; max-width: none; }
+  .product-map figcaption span:last-child { max-width: none; text-align: left; }
+}
